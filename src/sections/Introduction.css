@@ -1,0 +1,365 @@
+/* =========================================
+   QUANTUM LABS — INTRODUCTION & HOW IT WORKS
+   Editorial Split & 4-Step Telecalling Workflow
+   ========================================= */
+
+.intro {
+  background-color: var(--color-white);
+  position: relative;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: clamp(4rem, 7vw, 6rem);
+}
+
+/* Side-by-side editorial section header */
+.intro__header {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.intro__eyebrow-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: var(--space-3);
+}
+
+.intro__eyebrow {
+  margin: 0;
+}
+
+.intro__header-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+.intro__header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.intro__heading {
+  margin: 0;
+  text-align: left;
+}
+
+.intro__header-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: 0;
+}
+
+.intro__subtext {
+  margin: 0;
+  max-width: 54ch;
+  text-align: left;
+}
+
+.intro__header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* 3 Core Pillars */
+.intro__pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.intro__pillar-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  background: var(--color-cloud);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(18, 23, 42, 0.05);
+  transition: transform var(--duration-normal) var(--ease-out), border-color var(--duration-normal);
+}
+
+.intro__pillar-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-blue-border);
+}
+
+.intro__pillar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: rgba(32, 111, 255, 0.1);
+  color: var(--color-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.intro__pillar-title {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-navy);
+  margin-bottom: var(--space-1);
+}
+
+.intro__pillar-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-slate);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Anchor spacing */
+.intro__challenges-bridge {
+  scroll-margin-top: 100px;
+}
+
+/* =========================================
+   HOW IT WORKS: FROM A NEW ENQUIRY TO A CLEAR NEXT STEP
+   ========================================= */
+
+.intro__how-header {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: flex-start;
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.intro__how-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.intro__how-eyebrow {
+  color: var(--color-blue);
+}
+
+.intro__how-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-navy);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.intro__how-desc {
+  font-size: var(--font-size-md);
+  color: var(--color-slate);
+  line-height: 1.65;
+  margin: 0;
+  padding-top: var(--space-2);
+}
+
+/* 4-Step Telecalling Workflow Grid */
+.intro__workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-bottom: var(--space-6);
+}
+
+.intro__workflow-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal), border-color var(--duration-normal);
+}
+
+.intro__workflow-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-blue-border);
+  box-shadow: var(--shadow-md);
+}
+
+.intro__wf-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-1);
+}
+
+.intro__wf-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(32, 111, 255, 0.08);
+  color: var(--color-blue);
+  border: 1px solid rgba(32, 111, 255, 0.15);
+}
+
+.intro__wf-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: var(--color-cloud);
+  color: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--duration-fast), color var(--duration-fast);
+}
+
+.intro__workflow-card:hover .intro__wf-icon {
+  background: rgba(32, 111, 255, 0.12);
+  color: var(--color-blue);
+}
+
+.intro__wf-title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-navy);
+  margin: 0;
+}
+
+.intro__wf-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-slate);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Contextual Snippet inside Step Card */
+.intro__wf-snippet {
+  margin-top: auto;
+  padding: var(--space-3);
+  background: var(--color-cloud);
+  border: 1px solid rgba(18, 23, 42, 0.06);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.intro__wf-snippet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.intro__wf-snippet-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-navy);
+}
+
+.intro__wf-snippet-tag {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-blue);
+  background: rgba(32, 111, 255, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.intro__wf-snippet-detail {
+  font-size: 11px;
+  color: var(--color-slate);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Illustrative Scenario Reference Note */
+.intro__scenario-note {
+  background: #F8FAFC;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.intro__scenario-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-blue);
+  background: rgba(32, 111, 255, 0.08);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.intro__scenario-pin {
+  color: var(--color-blue);
+}
+
+.intro__scenario-text {
+  font-size: var(--font-size-xs);
+  color: var(--color-slate);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.intro__scenario-text strong {
+  color: var(--color-navy);
+}
+
+.intro__scenario-text em {
+  font-style: normal;
+  color: var(--color-slate-light);
+  display: inline-block;
+  margin-top: 2px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .intro__workflow-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .intro__header-grid,
+  .intro__how-header {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .intro__pillars-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .intro__scenario-note {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 600px) {
+  .intro__workflow-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intro__workflow-card {
+    padding: var(--space-5);
+  }
+}

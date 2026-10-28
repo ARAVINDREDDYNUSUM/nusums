@@ -1,0 +1,361 @@
+/* =========================================
+   THE CHALLENGE — ASYMMETRICAL BENTO GRID
+   Clean, Editorial & Minimalist Layout
+   ========================================= */
+
+.challenges {
+  background: var(--color-cloud);
+  padding: clamp(4.5rem, 8vw, 7.5rem) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Side-by-side header */
+.challenges__header {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.challenges__header-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.challenges__heading {
+  margin-top: var(--space-2);
+}
+
+.challenges__subtext {
+  max-width: 44ch;
+  color: var(--color-slate);
+  font-size: var(--font-size-base);
+  line-height: 1.7;
+  padding-bottom: var(--space-1);
+}
+
+/* 12-Column Asymmetrical Bento Grid */
+.challenges__bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+  width: 100%;
+}
+
+/* Base Bento Tile */
+.bento-tile {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px -2px rgba(18, 23, 42, 0.04);
+  transition: transform var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out),
+              border-color var(--duration-normal) var(--ease-out);
+}
+
+.bento-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(32, 111, 255, 0.25);
+  box-shadow: 0 12px 32px -4px rgba(18, 23, 42, 0.08);
+}
+
+/* Grid Spanning */
+.bento-tile--main {
+  grid-column: span 7;
+  background: var(--color-navy);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16px 40px -10px rgba(18, 23, 42, 0.35);
+}
+
+.bento-tile--main:hover {
+  border-color: rgba(32, 111, 255, 0.45);
+  box-shadow: 0 20px 48px -8px rgba(18, 23, 42, 0.45), 0 0 20px rgba(32, 111, 255, 0.1);
+}
+
+.bento-tile--supporting {
+  grid-column: span 5;
+}
+
+.bento-tile--wide {
+  grid-column: span 7;
+}
+
+/* Top bar with Badge and Icon */
+.bento-tile__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.bento-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-slate);
+  background: var(--color-cloud);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+}
+
+.bento-badge--accent {
+  color: #FFFFFF;
+  background: rgba(32, 111, 255, 0.18);
+  border-color: rgba(32, 111, 255, 0.35);
+}
+
+.bento-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  background: var(--color-cloud);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-blue);
+  flex-shrink: 0;
+}
+
+.bento-icon--navy {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #60A5FA;
+}
+
+/* Card Body */
+.bento-tile__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bento-tile__title {
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  color: var(--color-navy);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.bento-tile__title--light {
+  color: var(--color-white);
+}
+
+.bento-tile__desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-slate);
+  line-height: 1.7;
+}
+
+.bento-tile__desc--light {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Tile 1 Visual: Metric Drain Bar */
+.bento-metric {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bento-metric__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+}
+
+.bento-metric__label {
+  color: var(--color-white);
+  font-weight: 500;
+}
+
+.bento-metric__tag {
+  color: var(--color-blue);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bento-metric__bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.bento-metric__fill--blue {
+  height: 100%;
+  background: var(--color-blue);
+  border-radius: var(--radius-full);
+}
+
+.bento-metric__caption {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.4;
+}
+
+/* Tile 2 Visual: Data Fragmentation Diagram */
+.bento-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-cloud);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+}
+
+.bento-flow__node {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  background: var(--color-white);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+.bento-flow__cross {
+  color: #EF4444;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Tile 3 Visual: Follow-up Status Pill */
+.bento-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-cloud);
+  border: 1px solid var(--color-border);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  color: var(--color-slate);
+  font-weight: 500;
+  width: fit-content;
+}
+
+.bento-status-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #F59E0B;
+}
+
+/* Tile 4 Visual: Scale progression */
+.bento-scale-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: var(--color-cloud);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+}
+
+.bento-scale-bar__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bento-scale-bar__step {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.bento-scale-bar__label {
+  font-size: 0.7rem;
+  color: var(--color-slate);
+}
+
+.bento-scale-bar__arrow {
+  color: var(--color-slate-light);
+  flex-shrink: 0;
+}
+
+.bento-scale-bar__item--active .bento-scale-bar__step {
+  color: var(--color-blue);
+}
+
+/* =========================================
+   RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 1024px) {
+  .challenges__header {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .challenges__subtext {
+    max-width: 100%;
+  }
+
+  .challenges__bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bento-tile--main {
+    grid-column: span 2;
+  }
+
+  .bento-tile--supporting {
+    grid-column: span 1;
+  }
+
+  .bento-tile--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 680px) {
+  .challenges__bento {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .bento-tile--main,
+  .bento-tile--supporting,
+  .bento-tile--wide {
+    grid-column: span 1;
+  }
+
+  .bento-tile {
+    padding: var(--space-6);
+  }
+
+  .bento-scale-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .bento-scale-bar__arrow {
+    transform: rotate(90deg);
+    margin: 2px 0;
+  }
+}

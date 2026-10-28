@@ -1,0 +1,258 @@
+/* =========================================
+   QUANTUM LABS — COMING SOON PAGE
+   ========================================= */
+
+.coming-soon-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, #0c1020 0%, #12172A 45%, #161e36 80%, #0d1222 100%);
+  color: #FFFFFF;
+  font-family: var(--font-family, 'Outfit', sans-serif);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient Radial Glows */
+.coming-soon-page::before {
+  content: '';
+  position: absolute;
+  top: -15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(32, 111, 255, 0.22) 0%, rgba(32, 111, 255, 0) 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.coming-soon-page::after {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  right: 5%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(32, 111, 255, 0.12) 0%, rgba(32, 111, 255, 0) 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Header */
+.coming-soon__header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.75rem 2.5rem;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.coming-soon__back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #94a3b8;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.coming-soon__back-link:hover,
+.coming-soon__back-link:focus-visible {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(32, 111, 255, 0.4);
+  transform: translateX(-2px);
+  outline: none;
+}
+
+/* Main Content Container */
+.coming-soon__main {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.coming-soon__card {
+  max-width: 680px;
+  width: 100%;
+  background: rgba(18, 23, 42, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(32, 111, 255, 0.1);
+  border-radius: 20px;
+  padding: 3.5rem 3rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Eyebrow Pill */
+.coming-soon__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(32, 111, 255, 0.15);
+  border: 1px solid rgba(32, 111, 255, 0.3);
+  color: #79aeff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  margin-bottom: 1.5rem;
+}
+
+.coming-soon__badge .pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #206FFF;
+  box-shadow: 0 0 10px #206FFF;
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 10px #206FFF;
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.9);
+    box-shadow: 0 0 4px #206FFF;
+  }
+}
+
+/* Headings & Copy */
+.coming-soon__title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+}
+
+.coming-soon__desc {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  max-width: 520px;
+}
+
+.coming-soon__note {
+  font-size: 0.9rem;
+  color: #64748B;
+  line-height: 1.6;
+  margin-bottom: 2.25rem;
+  max-width: 480px;
+}
+
+/* Features Grid / Capability Indicators */
+.coming-soon__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  max-width: 560px;
+}
+
+.coming-soon__highlight-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 14px;
+  border-radius: 9999px;
+}
+
+.coming-soon__highlight-pill svg {
+  color: #206FFF;
+  flex-shrink: 0;
+}
+
+/* Action Button */
+.coming-soon__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background-color: #206FFF;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(32, 111, 255, 0.35);
+  text-decoration: none;
+}
+
+.coming-soon__action:hover,
+.coming-soon__action:focus-visible {
+  background-color: #1a5de0;
+  box-shadow: 0 6px 26px rgba(32, 111, 255, 0.5);
+  transform: translateY(-2px);
+  color: #FFFFFF;
+  outline: none;
+}
+
+/* Footer */
+.coming-soon__footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2.5rem;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  font-size: 0.8rem;
+  color: #64748B;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .coming-soon__header {
+    padding: 1.25rem 1.25rem;
+  }
+
+  .coming-soon__card {
+    padding: 2.5rem 1.5rem;
+    border-radius: 16px;
+  }
+
+  .coming-soon__footer {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+    padding: 1.25rem;
+  }
+}

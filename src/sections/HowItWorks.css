@@ -1,0 +1,209 @@
+/* =========================================
+   HOW IT WORKS / OUR APPROACH SECTION
+   Minimal, Spacious 5-Step Editorial Layout
+   ========================================= */
+
+.how-it-works {
+  background: var(--color-white);
+  padding: clamp(4.5rem, 8vw, 7.5rem) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left-aligned editorial header */
+.how-it-works__header {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-12);
+  align-items: end;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.how-it-works__header-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.how-it-works__heading {
+  margin-top: var(--space-2);
+}
+
+.how-it-works__subtext {
+  max-width: 44ch;
+  padding-bottom: var(--space-2);
+  color: var(--color-slate);
+  font-size: var(--font-size-base);
+  line-height: 1.7;
+}
+
+/* 5-step horizontal row */
+.how-it-works__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(1rem, 2vw, 2.25rem);
+  width: 100%;
+}
+
+/* Individual Step Column */
+.hiw-col {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  position: relative;
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.hiw-col:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 8px;
+  border-radius: var(--radius-sm);
+}
+
+/* Top hairline indicator bar */
+.hiw-col__bar-wrap {
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-border);
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+}
+
+.hiw-col__bar {
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  transition: background-color var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.hiw-col__bar--active {
+  background-color: var(--color-blue);
+  box-shadow: 0 0 10px rgba(32, 111, 255, 0.4);
+}
+
+/* Number row with large digits */
+.hiw-col__num-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.hiw-col__num {
+  font-family: var(--font-family);
+  font-size: clamp(3rem, 4.2vw, 4.8rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #CBD5E1; /* Muted slate for non-active steps */
+  transition: color var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
+  user-select: none;
+}
+
+.hiw-col--active .hiw-col__num {
+  color: var(--color-blue); /* Quantum Labs official blue */
+}
+
+/* Subtle accent dot on the active step */
+.hiw-col__pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-blue);
+  box-shadow: 0 0 10px rgba(32, 111, 255, 0.6);
+  flex-shrink: 0;
+  transform: translateY(-4px);
+}
+
+/* Step Title */
+.hiw-col__title {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-navy);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin-bottom: var(--space-2);
+  transition: color var(--duration-normal) var(--ease-out);
+}
+
+.hiw-col--active .hiw-col__title {
+  color: var(--color-navy);
+}
+
+/* Step Description */
+.hiw-col__desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-slate);
+  line-height: 1.65;
+  transition: color var(--duration-normal) var(--ease-out);
+}
+
+.hiw-col--active .hiw-col__desc {
+  color: var(--color-navy-light);
+}
+
+/* Hover state micro-interaction */
+.hiw-col:hover {
+  transform: translateY(-3px);
+}
+
+.hiw-col:hover .hiw-col__bar:not(.hiw-col__bar--active) {
+  background-color: var(--color-slate-light);
+}
+
+.hiw-col:hover .hiw-col__num:not(.hiw-col__num--active) {
+  color: var(--color-slate);
+}
+
+/* =========================================
+   RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 1080px) {
+  .how-it-works__header {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .how-it-works__subtext {
+    max-width: 100%;
+  }
+
+  .how-it-works__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8) var(--space-6);
+  }
+}
+
+@media (max-width: 768px) {
+  .how-it-works__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8) var(--space-5);
+  }
+
+  .hiw-col__num {
+    font-size: clamp(2.75rem, 6vw, 3.75rem);
+  }
+}
+
+@media (max-width: 520px) {
+  .how-it-works__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .hiw-col {
+    padding-bottom: var(--space-4);
+  }
+
+  .hiw-col__num {
+    font-size: 3.5rem;
+  }
+}

@@ -1,0 +1,387 @@
+/* ========================================================
+   QUANTUM LABS — INDIAN LANGUAGE CAROUSEL
+   Editorial Carousel Directly Below Hero
+   ======================================================== */
+
+.lang-carousel {
+  background-color: var(--color-cloud);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: clamp(3rem, 5vw, 4.5rem) 0 clamp(3.25rem, 5.5vw, 4.75rem);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Side-by-side editorial section header matching RGD/AM Club principles */
+.lang-carousel__header {
+  margin-bottom: var(--space-8);
+}
+
+.lang-carousel__eyebrow-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: var(--space-3);
+}
+
+.lang-carousel__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.lang-carousel__header-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+.lang-carousel__header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.lang-carousel__heading {
+  font-family: var(--font-family);
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-navy);
+  letter-spacing: -0.03em;
+  margin: 0;
+  text-align: left;
+}
+
+.lang-carousel__header-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: 0;
+}
+
+.lang-carousel__lead {
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  font-weight: 400;
+  color: var(--color-slate);
+  line-height: 1.65;
+  margin: 0;
+  max-width: 54ch;
+  text-align: left;
+}
+
+.lang-carousel__meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lang-carousel__status-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-blue);
+  background: rgba(32, 111, 255, 0.09);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+.lang-carousel__meta-text {
+  font-size: 0.78rem;
+  color: var(--color-slate);
+  line-height: 1.45;
+}
+
+/* Toolbar & Controls */
+.lang-carousel__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid rgba(18, 23, 42, 0.06);
+  margin-bottom: var(--space-6);
+}
+
+.lang-carousel__info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--color-slate);
+}
+
+.lang-carousel__info-count {
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.lang-carousel__info-sep {
+  color: rgba(18, 23, 42, 0.2);
+}
+
+.lang-carousel__info-hint {
+  font-size: 0.78rem;
+  color: var(--color-slate);
+}
+
+.lang-carousel__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lang-carousel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  color: var(--color-navy);
+  border-radius: var(--radius-full);
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: all var(--duration-fast);
+  outline: none;
+}
+
+.lang-carousel__btn--arrow {
+  width: 34px;
+  height: 34px;
+}
+
+.lang-carousel__btn--play {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.lang-carousel__btn:hover {
+  background: var(--color-white);
+  border-color: rgba(32, 111, 255, 0.4);
+  color: var(--color-blue);
+  box-shadow: 0 2px 8px rgba(18, 23, 42, 0.06);
+}
+
+.lang-carousel__btn:focus-visible {
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 3px rgba(32, 111, 255, 0.18);
+}
+
+/* Carousel Viewport & Track */
+.lang-carousel__viewport {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  padding: 4px 0 12px;
+}
+
+/* Subtle edge gradients for editorial depth */
+.lang-carousel__viewport::before,
+.lang-carousel__viewport::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lang-carousel__viewport::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-cloud), transparent);
+}
+
+.lang-carousel__viewport::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-cloud), transparent);
+}
+
+.lang-carousel__track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 8px clamp(1rem, 4vw, 2.5rem);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.lang-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.lang-carousel__track--dragging {
+  cursor: grabbing;
+  scroll-behavior: auto !important;
+}
+
+/* Refined Language Card */
+.lang-card {
+  flex: 0 0 260px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 154px;
+  transition: transform var(--duration-fast), border-color var(--duration-fast), box-shadow var(--duration-fast);
+  outline: none;
+  box-shadow: 0 2px 6px rgba(18, 23, 42, 0.03);
+}
+
+.lang-card:hover,
+.lang-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(32, 111, 255, 0.35);
+  box-shadow: 0 10px 24px -6px rgba(18, 23, 42, 0.08), 0 2px 6px rgba(18, 23, 42, 0.04);
+}
+
+.lang-card:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.lang-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.lang-card__english {
+  font-family: var(--font-family);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-navy);
+}
+
+.lang-card__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-blue);
+  opacity: 0.85;
+  transition: transform var(--duration-fast), opacity var(--duration-fast);
+}
+
+.lang-card:hover .lang-card__dot,
+.lang-card:focus-visible .lang-card__dot {
+  transform: scale(1.4);
+  opacity: 1;
+}
+
+.lang-card__body {
+  margin-bottom: 12px;
+}
+
+/* Font fallback for native Indic scripts to prevent glyph clipping */
+.lang-card__native {
+  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Gujarati', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Sans Gurmukhi', 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  line-height: 1.35;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.lang-card__phrase {
+  font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Gujarati', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Sans Gurmukhi', 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.78rem;
+  color: var(--color-slate);
+  line-height: 1.45;
+  margin: 0;
+  font-style: italic;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lang-card__footer {
+  border-top: 1px solid rgba(18, 23, 42, 0.05);
+  padding-top: 8px;
+}
+
+.lang-card__region {
+  font-family: var(--font-family);
+  font-size: 0.69rem;
+  color: var(--color-slate);
+  letter-spacing: 0.02em;
+  display: block;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .lang-carousel__header-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .lang-carousel__btn--arrow {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .lang-carousel__btn--play {
+    height: 44px;
+    min-height: 44px;
+    padding: 0 16px;
+  }
+
+  .lang-card {
+    flex: 0 0 240px;
+    min-height: 148px;
+  }
+
+  .lang-card__native {
+    font-size: 1.38rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .lang-carousel {
+    padding: clamp(2.5rem, 6vw, 3.5rem) 0;
+  }
+
+  .lang-carousel__toolbar {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .lang-carousel__info-hint {
+    display: none;
+  }
+
+  .lang-card {
+    flex: 0 0 220px;
+    min-height: 142px;
+    padding: 1rem 1.1rem;
+  }
+
+  .lang-card__native {
+    font-size: 1.28rem;
+  }
+
+  .lang-card__phrase {
+    font-size: 0.74rem;
+  }
+}
